@@ -1,4 +1,10 @@
-# LearnLens AI — Manual Test Plan
+# LearnLens AI — Test Plan
+
+## Automated checks
+
+The repository includes five unit tests for passage splitting, overlap validation, keyword retrieval, stop-word handling, and quiz-context coverage. GitHub Actions also checks Python syntax. The latest recorded CI run for commit `e1830d6` passed. These checks do not replace manual testing of the Streamlit UI or live Gemini integration.
+
+## Manual test plan
 
 Run these checks before presenting the prototype. Record the actual result and date; do not claim a test passed unless it was run.
 
