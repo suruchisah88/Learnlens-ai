@@ -72,6 +72,30 @@ Requires Python 3.10 or newer.
    streamlit run app.py
    ```
 
+## Automated tests
+
+The retrieval and document-chunking helpers have unit tests. Run them from the repository root:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions also runs these tests on pushes and pull requests. A workflow file is not proof that the workflow has passed; check the Actions tab for the actual run result.
+
+## Deploy on Streamlit Community Cloud
+
+1. Push the repository to GitHub (already done for this project).
+2. In Streamlit Community Cloud, create an app from this repository and select `app.py`.
+3. In the app's **Settings → Secrets**, add:
+
+   ```toml
+   GEMINI_API_KEY = "your_real_key"
+   ```
+
+4. Save and wait for the deployment. Keep the key private; never put it in a source file or commit it to GitHub.
+
+The app is not considered deployed until the hosted URL opens successfully and the upload, question, and quiz flows have been tested.
+
 ## How it works
 
 1. PDF pages are read and split into overlapping text passages.
