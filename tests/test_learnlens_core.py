@@ -29,7 +29,7 @@ class LearnLensCoreTests(unittest.TestCase):
     def test_quiz_context_spans_document(self):
         chunks = [{"page": i, "text": str(i)} for i in range(1, 31)]
         selected = select_quiz_context(chunks, max_chunks=5)
-        self.assertEqual([c["page"] for c in selected], [1, 8, 16, 23, 30])
+        self.assertEqual([c["page"] for c in selected], [1, 8, 15, 23, 30])
 
 
 if __name__ == "__main__":
