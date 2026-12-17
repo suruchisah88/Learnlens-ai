@@ -17,7 +17,7 @@ def split_pages(pages: List[Dict], size: int = 1100, overlap: int = 160):
         raise ValueError("size must be positive and overlap must be between 0 and size")
     chunks = []
     for item in pages:
-        text = re.sub(r"\\s+", " ", str(item.get("text", ""))).strip()
+        text = re.sub(r"\s+", " ", str(item.get("text", ""))).strip()
         start = 0
         while start < len(text):
             part = text[start:start + size].strip()
@@ -66,7 +66,7 @@ def select_quiz_context(chunks: List[Dict], max_chunks: int = 12):
 def document_stats(pages: List[Dict], chunks: List[Dict]):
     """Return transparent, count-based metadata for the currently loaded document."""
     text_pages = [page for page in pages if str(page.get("text", "")).strip()]
-    words = sum(len(re.findall(r"\\b\\w+\\b", str(page.get("text", "")))) for page in text_pages)
+    words = sum(len(re.findall(r"\b\w+\b", str(page.get("text", "")))) for page in text_pages)
     return {
         "text_pages": len(text_pages),
         "passages": len(chunks),
