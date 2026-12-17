@@ -23,6 +23,8 @@ def split_pages(pages: List[Dict], size: int = 1100, overlap: int = 160):
             part = text[start:start + size].strip()
             if part:
                 chunks.append({"page": int(item["page"]), "text": part})
+            if start + size >= len(text):
+                break
             start += size - overlap
     return chunks
 
