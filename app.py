@@ -108,20 +108,37 @@ else:
             st.error("This PDF could not be read. Try another valid, unencrypted PDF.")
 
 if not st.session_state.chunks:
+    st.subheader("A clearer way to study from your own notes")
+    st.write("LearnLens finds relevant passages in your PDF, explains using those passages, and lets you inspect the page evidence.")
     c1, c2, c3 = st.columns(3)
     with c1:
-        st.subheader("📄 Upload notes")
-        st.write("Start with a lecture PDF or your own study notes.")
+        st.markdown("### 📄 1. Add your notes")
+        st.write("Upload a text-based lecture PDF, textbook extract or your own notes.")
     with c2:
-        st.subheader("🔎 Ask with evidence")
-        st.write("Find relevant passages and inspect their PDF page numbers.")
+        st.markdown("### 🔎 2. Ask and inspect")
+        st.write("Ask a question, then check the passages and page numbers behind the answer.")
     with c3:
-        st.subheader("🧠 Check understanding")
-        st.write("Create a practice quiz from across the document.")
-    st.info("Upload a text-based PDF from the left sidebar to begin.")
+        st.markdown("### 🧠 3. Practice")
+        st.write("Generate questions from the uploaded material to check what you understood.")
+    st.info("To begin, choose a PDF using **Upload PDF notes** in the left sidebar.")
+    with st.expander("What works in this prototype?"):
+        st.markdown(
+            "- Text-based PDF extraction with page references.\\n"
+            "- Keyword-based passage search.\\n"
+            "- Gemini answers and practice-question generation when an API key is configured.\\n"
+            "- Scanned PDF OCR, semantic search and saved accounts are not included yet."
+        )
+    st.divider()
+    st.caption("LearnLens AI · Evidence-to-Mastery learning experience · Prototype")
     st.stop()
 
-st.markdown(f"**Current document:** {st.session_state.doc_name}")
+st.markdown(f"**Study document:** {st.session_state.doc_name}")
+text_pages = len({item["page"] for item in st.session_state.chunks})
+metric_a, metric_b = st.columns(2)
+metric_a.metric("Text pages indexed", text_pages)
+metric_b.metric("Search passages", len(st.session_state.chunks))
+st.caption("These are document-processing counts, not a measure of learning or mastery.")
+st.divider()
 tab_ask, tab_quiz, tab_about = st.tabs(["💬 Ask my notes", "🧠 Knowledge check", "ℹ️ How it works"])
 
 with tab_ask:
