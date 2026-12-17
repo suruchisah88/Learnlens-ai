@@ -32,5 +32,5 @@ class LearnLensCoreTests(unittest.TestCase):
         self.assertEqual([c["page"] for c in selected], [1, 8, 16, 23, 30])
 
 
-if __tests__unittest__main__:
+if __name__ == "__main__":
     unittest.main()
