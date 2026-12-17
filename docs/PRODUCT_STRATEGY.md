@@ -20,11 +20,17 @@ LearnLens AI turns study material into a verifiable learning journey. It does no
 - Measurable claims: do not claim improved grades or learning outcomes without user testing.
 
 ## Five-day development plan
-### Day 1 — Product foundation and experience
-- Audit current app and tests.
-- Define the Evidence-to-Mastery Loop.
-- Improve navigation, empty states, visual hierarchy, and demo flow.
-- Document the architecture and known limitations.
+### Day 1 — Product foundation and experience — COMPLETE
+- Audited the current app, helper functions and automated tests.
+- Defined the Evidence-to-Mastery Loop and documented the architecture.
+- Improved the first-use landing experience and the loaded-document workspace.
+- Added transparent counts for indexed text pages and searchable passages; these are explicitly not presented as learning scores.
+- Clarified privacy, API-key handling, source inspection and prototype limitations.
+- Added unit coverage for document statistics and a quiz-context edge case.
+- GitHub Actions passed for the foundation app update and the final Day 1 documentation commit.
+
+### Day 1 acceptance boundary
+The foundation is complete for this development stage. The app still requires a live user-side PDF/API-key integration check; no live deployment or Gemini request is claimed as verified.
 
 ### Day 2 — Evidence quality
 - Improve retrieval relevance and source traceability.
