@@ -17,7 +17,7 @@ def split_pages(pages: List[Dict], size: int = 1100, overlap: int = 160):
         raise ValueError("size must be positive and overlap must be between 0 and size")
     chunks = []
     for item in pages:
-        text = re.sub(r"\s+", " ", str(item.get("text", ""))).strip()
+        text = re.sub(r"\\s+", " ", str(item.get("text", ""))).strip()
         start = 0
         while start < len(text):
             part = text[start:start + size].strip()
@@ -46,7 +46,6 @@ def retrieve(question: str, chunks: List[Dict], limit: int = 5):
         body_counts = Counter(re.findall(r"[a-zA-Z0-9_+-]{2,}", body))
         overlap = sum(min(count, body_counts[term]) for term, count in query_counts.items())
         if overlap:
-            # Prefer passages covering more distinct query terms; stable order breaks ties.
             coverage = sum(1 for term in query_counts if body_counts[term])
             score = (coverage, overlap / max(1, len(body_counts)), overlap)
             scored.append((score, -index, chunk))
@@ -56,9 +55,20 @@ def retrieve(question: str, chunks: List[Dict], limit: int = 5):
 
 def select_quiz_context(chunks: List[Dict], max_chunks: int = 12):
     """Choose passages spread across the document instead of only its opening pages."""
-    if len(chunks) <= max_chunks:
-        return chunks
     if max_chunks <= 0:
         return []
+    if len(chunks) <= max_chunks:
+        return chunks
     indexes = [round(i * (len(chunks) - 1) / (max_chunks - 1)) for i in range(max_chunks)] if max_chunks > 1 else [0]
     return [chunks[i] for i in indexes]
+
+
+def document_stats(pages: List[Dict], chunks: List[Dict]):
+    """Return transparent, count-based metadata for the currently loaded document."""
+    text_pages = [page for page in pages if str(page.get("text", "")).strip()]
+    words = sum(len(re.findall(r"\\b\\w+\\b", str(page.get("text", "")))) for page in text_pages)
+    return {
+        "text_pages": len(text_pages),
+        "passages": len(chunks),
+        "words": words,
+    }
