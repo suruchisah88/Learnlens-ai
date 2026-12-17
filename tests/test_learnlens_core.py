@@ -1,6 +1,6 @@
 import unittest
 
-from learnlens_core import retrieve, select_quiz_context, split_pages
+from learnlens_core import document_stats, retrieve, select_quiz_context, split_pages
 
 
 class LearnLensCoreTests(unittest.TestCase):
@@ -30,6 +30,21 @@ class LearnLensCoreTests(unittest.TestCase):
         chunks = [{"page": i, "text": str(i)} for i in range(1, 31)]
         selected = select_quiz_context(chunks, max_chunks=5)
         self.assertEqual([c["page"] for c in selected], [1, 8, 15, 23, 30])
+
+    def test_quiz_context_handles_zero_limit(self):
+        self.assertEqual(select_quiz_context([{"page": 1, "text": "x"}], 0), [])
+
+    def test_document_stats_are_count_based(self):
+        pages = [
+            {"page": 1, "text": "AI helps students learn."},
+            {"page": 2, "text": "   "},
+            {"page": 3, "text": "Python is useful."},
+        ]
+        chunks = [{"page": 1, "text": "AI helps"}, {"page": 3, "text": "Python"}]
+        self.assertEqual(
+            document_stats(pages, chunks),
+            {"text_pages": 2, "passages": 2, "words": 7},
+        )
 
 
 if __name__ == "__main__":
